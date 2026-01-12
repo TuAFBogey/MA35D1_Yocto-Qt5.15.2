@@ -56,7 +56,22 @@ MACHINE=<machine> DISTRO=<distro> source sources/init-build-env <build-dir>
 
 ## Building with Docker
 
-For Docker-based builds, refer to [MA35D1_Docker_Script](https://github.com/OpenNuvoton/MA35D1_Docker_Script).
+Docker scripts are included in the `docker/` folder.
+
+```bash
+cd docker
+./build.sh    # Build image & create container
+./join.sh     # Enter container
+
+# Inside container:
+cd ~/shared
+repo init -u https://github.com/TuAFBogey/MA35D1_Yocto-Qt5.15.2.git -m meta-ma35d1/base/ma35d1.xml
+repo sync
+DISTRO=nvt-ma35d1-directfb MACHINE=numaker-som-ma35d16a81 source sources/init-build-env build
+bitbake nvt-image-qt5
+```
+
+See [docker/README.md](docker/README.md) for more details.
 
 ## Original Repository
 
